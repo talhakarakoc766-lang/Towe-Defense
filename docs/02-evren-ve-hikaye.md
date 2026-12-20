@@ -1,9 +1,9 @@
 # Throneborn: Reclamation
 ## Tahtın Varisi · Yeniden Fetih
 
-**Aşama 2 — Evren ve hikâye | Taslak 0.1**
+**Aşama 2 — Evren ve hikâye | 17A ile onaylandı · 1.0**
 
-11C–16C ile seçilen çalışma adı, sürgün nedeni, eski dostun düşmana dönüşmesi, 10 bölge ve 150 ana bölüm, kararlarla değişen anlatım ve kahramanın görünümü temel alındı. Aşağıdaki özel adlar ve olay örgüsü onaya sunuluyor. Marka uygunluğu henüz araştırılmadı.
+11C–16C ile seçilen çalışma adı, sürgün nedeni, eski dostun düşmana dönüşmesi, 10 bölge ve 150 ana bölüm, kararlarla değişen anlatım ve kahramanın görünümü temel alındı. Özel adlar ve olay örgüsü onaylandı. Marka uygunluğu henüz araştırılmadı.
 
 ## İlk sahne · Çan sustuğunda
 
@@ -152,4 +152,4 @@ Yedinci bölgedeki ikinci imza Tavren’indir. Tanıklığından sonra Arven’i
 - Hareketli çizimlerde üç ana görüntü kullanılır. Köprü dişlileri, sürgünde kalan kırık kılıç ve altı yıl sonra geri gelen parça. Diyaloglar dokunarak ilerler, savaş başladığında tam ekran konuşmalar durur.
 - Kritik kararlar onaylandıktan sonra kaydedilir. Bir bölümü yeniden oynamak ilk kararı değiştirmez. Atla düğmesi bir kararı kendiliğinden seçmez.
 - Rota hesabında üç bağımsız sıralama seçimi vardır. Bölgeler tek tek bitirildiğinde 8 tamamlama sırası oluşur. Hepsinde 10 bölgeye ulaşılır ve son durak Onuncu Avlu olur.
-- Kontroller tasarım düzeyindedir. Oynanabilir sahne, animasyon, cihaz testi ve isim araştırması sonraki çalışmalardır. Karakter çizimlerine hikâye onayından sonra geçilir.
+- Kontroller tasarım düzeyindedir. Oynanabilir sahne, animasyon, cihaz testi ve isim araştırması sonraki çalışmalardır. Arven’in tasarım seçenekleri üçüncü aşamada değerlendirilecek.
