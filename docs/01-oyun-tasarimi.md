@@ -1,17 +1,31 @@
-# Kule Savunma • Oyun tasarımı 0.3
+# Kule Savunma • Oyun tasarımı 0.4
 
-**Aşama 1 / 10 · Beş tercih onaylandı · İlk sürüm kapsamı açık**  
+**Aşama 1 / 10 · On tercih ve ilk sürüm kapsamı onaylandı**  
 Bu belge ilk oynanabilir sürümün kurallarını önerir. Sayılar ilk deneme içindir. Oyun adı, karakter çizimleri ve harita henüz kesinleşmedi.
 
-## Onaylanan kararlar • 1C–5C
+## Onaylanan kararlar • 1C–9C ve 10B
 
 1. Tam oyunda en az 150 ayrı kalıcı geliştirme bulunacak. Aynı becerinin seviye artışları ayrı geliştirme sayılmayacak.
 2. Kalıcı gelişimde odun, taş, mücevher ve yalnızca şövalyenin kullanabildiği yetenek puanları bulunacak. Altın savaş içi harcamalarda kullanılacak.
 3. İlk ağaç sıfırlaması ücretsiz olacak. Sonrakiler oyun içi kaynak gerektirecek.
 4. Şövalye kılıç, kalkan, zırh ve miğfer takabilecek. Nadirlik, eşya geliştirme ve aynı sete ait parçaları birlikte takma bonusları olacak.
 5. Ana menü, oyuncunun büyüttüğü yaşayan bir krallık olacak. Kaleden sefere çıkılacak, demircide ekipman geliştirilecek, kışlada askerler eğitilecek ve akademide teknolojiler araştırılacak. Yapıların görünümü seviyeleriyle değişecek.
+6. Madenler, oduncular ve çiftlikler oyun kapalıyken de sınırlı üretim yapacak. Üretim sınırı ve çiftlik çıktısı ekonomi aşamasında belirlenecek.
+7. Özel efektli ekipmanlar sıradan, gelişmiş, nadir, destansı, efsanevi, mitik ve kadim olmak üzere yedi nadirlik düzeyine sahip olacak. Renklerin yanında ad ve simge gösterilecek.
+8. Normal, zor ve kâbus zorlukları ile sonsuz dalga modu farklı ödüller verecek. Onuncu dalgada biten zafer kuralı yalnızca hikâye bölümüne aittir.
+9. Oyuncu gelişim ağacında açtığı 20’den fazla aktif şövalye yeteneği arasından savaştan önce dört tanesini seçecek. Manuel asker çağrısı ayrı kalacak.
+10. İlk oynanabilir sürümde savaş, geliştirilebilir krallık, ekipman ve 25 kalıcı geliştirme birlikte yer alacak.
 
-## Kapsam ve ekonomi önerileri • Henüz onaylanmadı
+## İlk sürümün uçtan uca testi
+
+1. Krallıkta şövalyeye bir eşya tak, Yeşil Orman Krallığı’nda normal savaşı aç.
+2. Dört kule sınıfını, hareket eden şövalyeyi ve elle takviyeyi dene. Beş düşman türünü ve onuncu dalgadaki bossu kontrol et.
+3. Yenilgi sonrası krallığa dön, ödülle bir geliştirme al. Oyunu kapatıp aç. Eşyanın ve geliştirmenin korunduğunu, savaşın ilk dalgadan başladığını doğrula.
+4. Tekrar dene, zafer ödülünün yalnız bir kez işlendiğini kontrol et.
+
+İlk sürümden sonra üretim, nadirlik, zorluk ve yetenek sistemleri aşamalı genişletilecek. Her genişletmede çevrim dışı üretimin üst sınırı, aynı ödülün iki kez alınamaması, ekipman çıkarılınca set etkisinin kalkması ve seçilen dört yeteneğin kaydedilmesi ilgili sistemle birlikte sınanacak.
+
+## Ekonomi ve büyüme önerileri • Sayılar deneme amaçlıdır
 
 İlk haritada 25 geliştirmeyi denemek, ardından beş dalı 32’şer seçeneğe genişletmek toplam 160 geliştirme sağlar. İlk beş şövalye düğümü odun ve taşla alınan eğitimlerdir. Yetenek puanları şövalyenin özel teknikleri için ayrılır. Seviye başına 1 puan verilirse ilk seviye sınırı olan 5’e kadar 4 puan kazanılır. Yeni teknikler eklenirken seviye sınırı da gözden geçirilecek.
 
@@ -50,7 +64,7 @@ Savaş sonuç ekranında son kaybın nedeni, kazanılan kaynaklar ve alınabilec
 | Dokuz dalga tamamlandı, boss geçti | 22 | 11 | Aynı yolda üç düğüm aç |
 | Zafer | 30 | 15 | Kalan kaynakları sonraki denemeye taşı |
 
-**Ağaç.** Beş dalın her birinde bir kök ve iki ayrı ikişer adımlı yol bulunur. İlk deneme için toplam 25 düğüm önerilir. Kök 4 odun ve 2 taş, ilk adım 8 odun ve 4 taş, son adım 10 odun ve 5 taş tutar. Her düğüm bir kez satın alınır. İki yol da açılabilir. Sıfırlamada yukarıdaki ilk hak ve ücret kuralları uygulanır. Hiçbir düğüm zorunlu değildir.
+**Ağaç.** Beş dalın her birinde bir kök ve iki ayrı ikişer adımlı yol bulunur. İlk sürümde toplam 25 düğüm vardır. Kök 4 odun ve 2 taş, ilk adım 8 odun ve 4 taş, son adım 10 odun ve 5 taş tutar. Her düğüm bir kez satın alınır. İki yol da açılabilir. Sıfırlamada yukarıdaki ilk hak ve ücret kuralları uygulanır. Hiçbir düğüm zorunlu değildir.
 
 | Dal | Kök | Birinci yol | İkinci yol |
 |---|---|---|---|
@@ -148,8 +162,8 @@ Normal hızda ilk giriş anları verilmiştir. Türler sırayla birer birer seç
 | 5. Altyapı | Godot 4, GDScript, 2D sahneler ve veri tabloları | Android ve iOS deneme derlemeleri, yatay ekran ve kayıt |
 | 6. Kule savunması | Dört kule, on dalga, boss ve sonuç ekranı | Hasar, çarpışma, kaçak, erken çağrı, zafer ve yenilgi |
 | 7. Birlikler | Şövalye, kışla ve takviye | Elle çağrı, engelleme, ölüm ve dönüş |
-| 8. Ekonomi | 25 düğümlü ağaç, kaynaklar ve deneyim | Tek ödül, yeniden başlatma ve kaydı yükleme |
-| 9. Mobil arayüz | Dokunmatik menüler ve savaş ekranı | Farklı ekran oranları, yanlış dokunuş ve arka plan |
+| 8. Ekonomi | Krallık, ekipman, 25 düğümlü ağaç, kaynaklar ve deneyim | Tek ödül, yeniden başlatma ve kaydı yükleme |
+| 9. Mobil arayüz | Etkileşimli krallık, ekipman menüsü ve savaş ekranı | Farklı ekran oranları, yanlış dokunuş ve arka plan |
 | 10. Yayın hazırlığı | Cihaz testleri ve lisans dökümü | Bölüm süresi, kare hızı, bellek, varlık kökenleri |
 
 Her satır ayrı bir onay noktasıdır. Godot önerisinin gerekçesi iki boyutlu sahnelerle harita, düşman ve kuleleri ayrı ayrı düzenleyebilmek ve ayarları koddan ayırabilmektir. GitHub Pages ileride tarayıcı demosu için kullanılabilir. Mobil cihaz testleri ayrıca yapılır.
