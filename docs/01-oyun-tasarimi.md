@@ -1,7 +1,7 @@
-# Kule Savunma • Oyun tasarımı 0.4
+# Kule Savunma • Oyun tasarımı 0.5
 
 **Aşama 1 / 10 · On tercih ve ilk sürüm kapsamı onaylandı**  
-Bu belge ilk oynanabilir sürümün kurallarını önerir. Sayılar ilk deneme içindir. Oyun adı, karakter çizimleri ve harita henüz kesinleşmedi.
+Bu belge ilk oynanabilir sürümün kurallarını önerir. Sayılar ilk deneme içindir. Çalışma adı **Throneborn: Reclamation**. Marka uygunluğu henüz incelenmedi. [İkinci aşama hikâye ve sefer taslağı](02-evren-ve-hikaye.md) onay bekliyor.
 
 ## Onaylanan kararlar • 1C–9C ve 10B
 
@@ -168,6 +168,6 @@ Normal hızda ilk giriş anları verilmiştir. Türler sırayla birer birer seç
 
 Her satır ayrı bir onay noktasıdır. Godot önerisinin gerekçesi iki boyutlu sahnelerle harita, düşman ve kuleleri ayrı ayrı düzenleyebilmek ve ayarları koddan ayırabilmektir. GitHub Pages ileride tarayıcı demosu için kullanılabilir. Mobil cihaz testleri ayrıca yapılır.
 
-**İlk sürüm sonrası.** Dünya 8–10 bölgeye genişler. Her bölgede yeni arazi, yol düzeni, yerel düşmanlar, özel mekanik ve bir boss bulunur. Fetihler görevleri ve müttefikleri açar. Her kuleye üç uzmanlaşma dalı, şövalyeye yeni yetenek yolları eklenir. Krallık yapılarında yeni ekipman setleri ve gelişim yolları açılır. İsteğe bağlı ödüllü reklamlar ancak reklamsız ilerleme dengesi doğrulandıktan sonra değerlendirilir.
+**İlk sürüm sonrası.** Dünya, her biri 15 ana bölüm içeren 10 bölgeye genişler. Toplam 150 ana bölüme ek olarak gizli bölümler, yan görevler ve seçilebilir fetih rotaları bulunur. Her bölgede yeni arazi, yol düzeni, yerel düşmanlar, özel mekanik ve bir boss bulunur. Fetihler görevleri ve müttefikleri açar. Her kuleye üç uzmanlaşma dalı, şövalyeye yeni yetenek yolları eklenir. Krallık yapılarında yeni ekipman setleri ve gelişim yolları açılır. İsteğe bağlı ödüllü reklamlar ancak reklamsız ilerleme dengesi doğrulandıktan sonra değerlendirilir.
 
 **Özgünlük.** Her çizim, ses, müzik, yazı tipi ve yazılım bileşeni için kaynak, üretici, kullanım izni ve gerekiyorsa atıf kaydedilir. Kullanım hakkı doğrulanmayan varlık oyuna girmez. İsimler yayından önce ayrıca incelenir.
