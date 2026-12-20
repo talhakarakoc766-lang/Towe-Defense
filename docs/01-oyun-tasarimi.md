@@ -1,7 +1,7 @@
-# Kule Savunma • Oyun tasarımı 0.5
+# Kule Savunma • Oyun tasarımı 0.6
 
 **Aşama 1 / 10 · On tercih ve ilk sürüm kapsamı onaylandı**  
-Bu belge ilk oynanabilir sürümün kurallarını önerir. Sayılar ilk deneme içindir. Çalışma adı **Throneborn: Reclamation**. Marka uygunluğu henüz incelenmedi. [İkinci aşama hikâye ve sefer taslağı](02-evren-ve-hikaye.md) onay bekliyor.
+Bu belge ilk oynanabilir sürümün kurallarını önerir. Sayılar ilk deneme içindir. Çalışma adı **Throneborn: Reclamation**. Marka uygunluğu henüz incelenmedi. [Hikâye ve sefer planı](02-evren-ve-hikaye.md) 17A ile onaylandı.
 
 ## Onaylanan kararlar • 1C–9C ve 10B
 
@@ -80,7 +80,16 @@ Boss kapıdan geçtiğinde kalan can ne olursa olsun yenilgi oluşur. Aynı hede
 
 **Test planı.** Sonuç ekranını iki kez açma, uygulamayı kapatıp yeniden yükleme, yetersiz bakiye, ön koşul atlama, sıfırlama ve aynı savaşa iki kez ödül verme kontrol edilecek. Kasıtlı hızlı yenilginin normal oynamaktan daha verimli olup olmadığı ölçülecek. Tüm düğümler açıldığında da kaynaklar birikmeye devam eder.
 
-## Görsel yön
+## Görsel yön · Aşama 3
+
+**18C — Sanat.** Renkli, yüksek detaylı 2D çizimlerde katmanlar, kenar ışığı ve temas gölgeleri derinlik verecek.
+
+**19C — Ekipman.** Kılıç, kalkan, zırh ve miğfer değişimi karakter üzerinde görülecek. Nadir ekipmanlarda parlama ve parçacık efektleri olacak. Onarılan ilk kılıcın tunç kaynak izi Arven’in hikâyesini hatırlatacak.
+
+**20C — Çevre.** Dinamik hava, gece ve gündüz geçişi, kuşlar, akarsu, şelale, bitki ve savaş efektleri hedefleniyor. Harita testinde yağmur ve gece ışığında yol, hedef ve can çizgilerinin okunurluğu karşılaştırılacak. Havanın savaş kurallarına etkisi henüz kararlaştırılmadı.
+
+**İlk görsel seçim.** Arven’in başlangıç kıyafeti için eşdeğer üç seçenek değerlendirilecek. A orman yeşili pelerin ve yuvarlak kalkan, B kobalt mavisi atkı ve uzun şövalye kalkanı, C kiremit kırmızısı pelerin ve altıgen kalkan. Her tasarımda sol yanak izi ve kırık köprü arması korunacak. Seçimden sonra küçük ekran boyutunda tanınma ve ekipman ayrımı test edilecek.
+
 
 Referanstaki yüksekten çapraz bakış, ışıklı yeşil vadiler, katmanlı kayalıklar, turkuaz su, sıcak toprak yollar ve parlak büyü efektleri hedeflenir. Özgün silüetler, armalar ve arazi düzeni çizilir. Yeşil Orman’da iki yol, farklı yüksekliklerdeki iki dere kıyısından aynı geçide ulaşır. Saldırı efektleri düşman can çizgilerini örtmez.
 
