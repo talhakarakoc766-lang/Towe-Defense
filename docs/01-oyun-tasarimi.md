@@ -1,7 +1,25 @@
-# Kule Savunma • Oyun tasarımı 0.2
+# Kule Savunma • Oyun tasarımı 0.3
 
-**Aşama 1 / 10 · Onay bekliyor**  
+**Aşama 1 / 10 · Beş tercih onaylandı · İlk sürüm kapsamı açık**  
 Bu belge ilk oynanabilir sürümün kurallarını önerir. Sayılar ilk deneme içindir. Oyun adı, karakter çizimleri ve harita henüz kesinleşmedi.
+
+## Onaylanan kararlar • 1C–5C
+
+1. Tam oyunda en az 150 ayrı kalıcı geliştirme bulunacak. Aynı becerinin seviye artışları ayrı geliştirme sayılmayacak.
+2. Kalıcı gelişimde odun, taş, mücevher ve yalnızca şövalyenin kullanabildiği yetenek puanları bulunacak. Altın savaş içi harcamalarda kullanılacak.
+3. İlk ağaç sıfırlaması ücretsiz olacak. Sonrakiler oyun içi kaynak gerektirecek.
+4. Şövalye kılıç, kalkan, zırh ve miğfer takabilecek. Nadirlik, eşya geliştirme ve aynı sete ait parçaları birlikte takma bonusları olacak.
+5. Ana menü, oyuncunun büyüttüğü yaşayan bir krallık olacak. Kaleden sefere çıkılacak, demircide ekipman geliştirilecek, kışlada askerler eğitilecek ve akademide teknolojiler araştırılacak. Yapıların görünümü seviyeleriyle değişecek.
+
+## Kapsam ve ekonomi önerileri • Henüz onaylanmadı
+
+İlk haritada 25 geliştirmeyi denemek, ardından beş dalı 32’şer seçeneğe genişletmek toplam 160 geliştirme sağlar. İlk beş şövalye düğümü odun ve taşla alınan eğitimlerdir. Yetenek puanları şövalyenin özel teknikleri için ayrılır. Seviye başına 1 puan verilirse ilk seviye sınırı olan 5’e kadar 4 puan kazanılır. Yeni teknikler eklenirken seviye sınırı da gözden geçirilecek.
+
+Mücevherler tekrar oynanabilen görevlerden kazanılabilir. Örnek görev, bir savaşta beş dalgayı tamamlayarak 1 mücevher kazanmak. Sonradan yenilmek kazanılan mücevheri silmez. Görev savaş başına bir kez sayılır. Mücevherler ileri geliştirmelerde ve ikinci sıfırlamadan itibaren kullanılabilir. Temel geliştirmeler için odun ve taş yeterlidir.
+
+Sıfırlama savaş dışında tüm ağaca uygulanır. İlk hak kayıt başına bir kez kullanılır. Sonrakiler için önerilen ücret 2 mücevherdir. Ücret mevcut bakiyeden karşılanır. Düğümlere harcanan kaynak ve puanlar iade edilir. Önceki işlem ücretleri iade edilmez. Boş ağaç, iptal veya yetersiz bakiye hakkı tüketmez. Ekipman, yapı seviyeleri ve deneyim korunur. Bakiye ve ilk hak bilgisi birlikte kaydedilir.
+
+**Örnek kontrol.** İki ayrı savaşta beşer dalga tamamlayıp altıncıda kaybeden oyuncu harcama öncesinde 28 odun, 14 taş ve 2 mücevher biriktirir. Ağacını ilk kez sıfırladığında 2 mücevheri kalır. Yalnız odun ve taş harcayarak yeniden seçim yapıp ikinci kez sıfırladığında 0 mücevheri kalır. Üçüncü işlem bakiye yetersizse uygulanmaz.
 
 ## Oyuncunun kararı
 
@@ -17,7 +35,7 @@ Sürgündeki şövalye, Yeşil Orman Krallığı’nda iki koldan kuşatılan bi
 2. Her dalgada sıradaki düşmanlar ve girecekleri yol önceden gösterilir. İlk iki dalga sırasıyla sol ve sağ yoldan gelir. Sonraki dalgalarda türlerin içindeki düşmanlar dönüşümlü dağıtılır. Tek kalan birim tek sayılı dalgada soldan, çiftte sağdan gelir.
 3. Normal hızda dalgalar 70 saniye arayla başlar. Son 10 saniyede erken çağrı açılır. Kalan her tam saniye için 1 altın, dalga başına en fazla 10 altın ödenir. Çağrı tek kullanımlıktır. Yeni sayaç gerçek başlangıçtan işler. Önceki dalganın canlıları savaşta kalır.
 4. Kapıya ulaşan normal düşman 1, ağır düşman 3, boss kalan tüm canı götürür ve ödül vermeden çıkar. Can sıfıra düşerse yenilgi önceliklidir. Son dalganın tüm girişleri bitip sahada düşman kalmadığında kale ayaktaysa zafer kazanılır.
-5. Zafer ve yenilgi sonrasında krallık ödülü hesaplanır. Aynı savaşın ödülü bir kez kaydedilir. Yeniden oynanıp kazanılan bölüm yeni ödül verir. Yenilgide bölüm baştan kurulur. Harcanmamış savaş altını taşınmaz. Kazanılmış odun, taş, kahraman deneyimi ve kalıcı geliştirmeler korunur.
+5. Zafer ve yenilgi sonrasında krallık ödülü hesaplanır. Aynı savaşın ödülü bir kez kaydedilir. Yeniden oynanıp kazanılan bölüm yeni ödül verir. Yenilgide bölüm baştan kurulur. Harcanmamış savaş altını taşınmaz. Kazanılmış odun, taş, mücevher, yetenek puanları, ekipman, kahraman deneyimi ve kalıcı geliştirmeler korunur.
 
 ## Kalıcı gelişim • İlk sürüm önerisi
 
@@ -32,7 +50,7 @@ Savaş sonuç ekranında son kaybın nedeni, kazanılan kaynaklar ve alınabilec
 | Dokuz dalga tamamlandı, boss geçti | 22 | 11 | Aynı yolda üç düğüm aç |
 | Zafer | 30 | 15 | Kalan kaynakları sonraki denemeye taşı |
 
-**Ağaç.** Beş dalın her birinde bir kök ve iki ayrı ikişer adımlı yol bulunur. Toplam 25 düğüm vardır. Kök 4 odun ve 2 taş, ilk adım 8 odun ve 4 taş, son adım 10 odun ve 5 taş tutar. Her düğüm bir kez satın alınır. İki yol da açılabilir. Savaş dışında ücretsiz sıfırlama tüm harcamayı geri verir. Hiçbir düğüm zorunlu değildir.
+**Ağaç.** Beş dalın her birinde bir kök ve iki ayrı ikişer adımlı yol bulunur. İlk deneme için toplam 25 düğüm önerilir. Kök 4 odun ve 2 taş, ilk adım 8 odun ve 4 taş, son adım 10 odun ve 5 taş tutar. Her düğüm bir kez satın alınır. İki yol da açılabilir. Sıfırlamada yukarıdaki ilk hak ve ücret kuralları uygulanır. Hiçbir düğüm zorunlu değildir.
 
 | Dal | Kök | Birinci yol | İkinci yol |
 |---|---|---|---|
@@ -52,7 +70,7 @@ Boss kapıdan geçtiğinde kalan can ne olursa olsun yenilgi oluşur. Aynı hede
 
 Referanstaki yüksekten çapraz bakış, ışıklı yeşil vadiler, katmanlı kayalıklar, turkuaz su, sıcak toprak yollar ve parlak büyü efektleri hedeflenir. Özgün silüetler, armalar ve arazi düzeni çizilir. Yeşil Orman’da iki yol, farklı yüksekliklerdeki iki dere kıyısından aynı geçide ulaşır. Saldırı efektleri düşman can çizgilerini örtmez.
 
-Telefonda üst şerit savaş bilgilerini taşır. Alt bölümde şövalye ve eylemler bulunur. Kule seçimiyle açılan panel mevcut ve yeni değerleri yan yana gösterir. Gelişim ağacı ve kule kataloğu savaş dışında tam ekran açılır. Referanstaki mücevher, beş kule ve 12 dalga tasarıma eklenmez.
+Telefonda üst şerit savaş bilgilerini taşır. Alt bölümde şövalye ve eylemler bulunur. Kule seçimiyle açılan panel mevcut ve yeni değerleri yan yana gösterir. Gelişim ağacı ve kule kataloğu savaş dışında tam ekran açılır. Mücevher bakiyesi krallıkta görünür. İlk savaşta dört kule sınıfı ve 10 dalga korunur.
 
 ## Dokunmatik kontrol
 
@@ -136,6 +154,6 @@ Normal hızda ilk giriş anları verilmiştir. Türler sırayla birer birer seç
 
 Her satır ayrı bir onay noktasıdır. Godot önerisinin gerekçesi iki boyutlu sahnelerle harita, düşman ve kuleleri ayrı ayrı düzenleyebilmek ve ayarları koddan ayırabilmektir. GitHub Pages ileride tarayıcı demosu için kullanılabilir. Mobil cihaz testleri ayrıca yapılır.
 
-**İlk sürüm sonrası.** Dünya 8–10 bölgeye genişler. Her bölgede yeni arazi, yol düzeni, yerel düşmanlar, özel mekanik ve bir boss bulunur. Fetihler görevleri ve müttefikleri açar. Her kuleye üç uzmanlaşma dalı, şövalyeye yeni yetenek yolları eklenir. Ayrı krallık menüsünde odun ve taşla teknoloji, kahraman ve kule avantajları satın alınır. İsteğe bağlı ödüllü reklamlar ancak reklamsız ilerleme dengesi doğrulandıktan sonra değerlendirilir.
+**İlk sürüm sonrası.** Dünya 8–10 bölgeye genişler. Her bölgede yeni arazi, yol düzeni, yerel düşmanlar, özel mekanik ve bir boss bulunur. Fetihler görevleri ve müttefikleri açar. Her kuleye üç uzmanlaşma dalı, şövalyeye yeni yetenek yolları eklenir. Krallık yapılarında yeni ekipman setleri ve gelişim yolları açılır. İsteğe bağlı ödüllü reklamlar ancak reklamsız ilerleme dengesi doğrulandıktan sonra değerlendirilir.
 
 **Özgünlük.** Her çizim, ses, müzik, yazı tipi ve yazılım bileşeni için kaynak, üretici, kullanım izni ve gerekiyorsa atıf kaydedilir. Kullanım hakkı doğrulanmayan varlık oyuna girmez. İsimler yayından önce ayrıca incelenir.
