@@ -1,4 +1,4 @@
-# Kule Savunma • Oyun tasarımı 0.1
+# Kule Savunma • Oyun tasarımı 0.2
 
 **Aşama 1 / 10 · Onay bekliyor**  
 Bu belge ilk oynanabilir sürümün kurallarını önerir. Sayılar ilk deneme içindir. Oyun adı, karakter çizimleri ve harita henüz kesinleşmedi.
@@ -16,8 +16,43 @@ Sürgündeki şövalye, Yeşil Orman Krallığı’nda iki koldan kuşatılan bi
 1. İki giriş ve tek kale kapısı görünür. Başlangıçta 20 kale canı ve 240 altın vardır. Hazırlık süresi sınırsızdır. İlk dalgayı oyuncu başlatır.
 2. Her dalgada sıradaki düşmanlar ve girecekleri yol önceden gösterilir. İlk iki dalga sırasıyla sol ve sağ yoldan gelir. Sonraki dalgalarda türlerin içindeki düşmanlar dönüşümlü dağıtılır. Tek kalan birim tek sayılı dalgada soldan, çiftte sağdan gelir.
 3. Normal hızda dalgalar 70 saniye arayla başlar. Son 10 saniyede erken çağrı açılır. Kalan her tam saniye için 1 altın, dalga başına en fazla 10 altın ödenir. Çağrı tek kullanımlıktır. Yeni sayaç gerçek başlangıçtan işler. Önceki dalganın canlıları savaşta kalır.
-4. Kapıya ulaşan normal düşman 1, ağır düşman 3, boss 20 can götürür ve ödül vermeden çıkar. Can sıfıra düşerse yenilgi önceliklidir. Son dalganın tüm girişleri bitip sahada düşman kalmadığında kale ayaktaysa zafer kazanılır.
-5. Zafer 30 odun ve 15 taş verir. Aynı savaşın ödülü bir kez kaydedilir. Yeniden oynanıp kazanılan bölüm yeni ödül verir. Yenilgide bölüm baştan kurulur. Harcanmamış savaş altını taşınmaz. Kazanılmış odun, taş, kahraman deneyimi ve kalıcı geliştirmeler korunur.
+4. Kapıya ulaşan normal düşman 1, ağır düşman 3, boss kalan tüm canı götürür ve ödül vermeden çıkar. Can sıfıra düşerse yenilgi önceliklidir. Son dalganın tüm girişleri bitip sahada düşman kalmadığında kale ayaktaysa zafer kazanılır.
+5. Zafer ve yenilgi sonrasında krallık ödülü hesaplanır. Aynı savaşın ödülü bir kez kaydedilir. Yeniden oynanıp kazanılan bölüm yeni ödül verir. Yenilgide bölüm baştan kurulur. Harcanmamış savaş altını taşınmaz. Kazanılmış odun, taş, kahraman deneyimi ve kalıcı geliştirmeler korunur.
+
+## Kalıcı gelişim • İlk sürüm önerisi
+
+Savaş sonuç ekranında son kaybın nedeni, kazanılan kaynaklar ve alınabilecek geliştirmeler gösterilir. Oyuncu “Geliştir ve yeniden dene” ile ağacı açar veya birikimini saklar. Savaş içindeki kule seviyeleri sıfırlanır. Ağaçtan alınanlar tüm bölgelerde geçerlidir. Şövalyenin deneyim seviyesi ayrı ilerler.
+
+**Ödül.** Gerçek yenilgide 4 odun ve 2 taş, ayrıca tamamlanan her dalga için 2 odun ve 1 taş verilir. Tamamlanan dalgada girişler bitmiş ve o dalganın tüm düşmanları sahadan çıkmış olmalıdır. Ölümcül darbeyi getiren dalga sayılmaz. Erken çağrı tek başına ilerleme sağlamaz. Zaferin toplam ödülü 30 odun ve 15 taştır. Elle çıkış veya yeniden başlatma yenilgi ödülü vermez. Savaş kimliği, ödül ve sonuç birlikte kaydedilir.
+
+| Sonuç | Odun | Taş | Olası karar |
+|---|---:|---:|---|
+| Hiç dalga tamamlanmadı | 4 | 2 | Bir başlangıç becerisi al |
+| Dört dalga tamamlandı | 12 | 6 | Bir kök ve ona bağlı bir beceri al |
+| Dokuz dalga tamamlandı, boss geçti | 22 | 11 | Aynı yolda üç düğüm aç |
+| Zafer | 30 | 15 | Kalan kaynakları sonraki denemeye taşı |
+
+**Ağaç.** Beş dalın her birinde bir kök ve iki ayrı ikişer adımlı yol bulunur. Toplam 25 düğüm vardır. Kök 4 odun ve 2 taş, ilk adım 8 odun ve 4 taş, son adım 10 odun ve 5 taş tutar. Her düğüm bir kez satın alınır. İki yol da açılabilir. Savaş dışında ücretsiz sıfırlama tüm harcamayı geri verir. Hiçbir düğüm zorunlu değildir.
+
+| Dal | Kök | Birinci yol | İkinci yol |
+|---|---|---|---|
+| Şövalye | +20 can | +%10 hareket → hareket emrinden sonra ilk vuruş +12 hasar, 8 sn bekleme | +2 hasar → düşman devirdiğinde 12 can yenile |
+| Kuleler | +5 menzil, kışla hariç | Okçu +%8 hız → her beşinci ok ikinci hedefe yarım hasar | Büyücü +%8 hasar → her üçüncü isabet 50 birim içindeki ikinci hedefe 15 büyü hasarı |
+| Kuşatma | Topçu +5 patlama yarıçapı | +%10 hasar → patlama zırhın 15 yüzde puanını yok sayar | Atış aralığı −0,2 sn → isabet alanlar 1 sn %20 yavaşlar |
+| Ordu | Muhafızlara +10 can | Muhafız +2 hasar → yeniden çağrı 5 sn kısalır | Takviye maliyeti −5 altın → takviye süresi +5 sn |
+| Krallık | +10 başlangıç altını | +2 kale canı → beşinci dalga bitince en fazla 2 kayıp can onar | Erken çağrıya +2 altın → ilk kule yükseltmesi 15 altın ucuzlar |
+
+Boss kapıdan geçtiğinde kalan can ne olursa olsun yenilgi oluşur. Aynı hedefte yalnız en güçlü yavaşlatma işler. Önceki dalga bütçesi geliştirmesiz oyun içindir.
+
+**Örnek.** Dört dalgayı bitirip beşincide koşucuları kaçıran oyuncu 12 odun ve 6 taşla Ordu kökünü ve ucuz takviyeyi açar. Sonraki denemede 30 yerine 25 altına asker çağırır. Başka bir strateji denemek isterse savaş öncesinde kaynaklarını geri alabilir.
+
+**Test planı.** Sonuç ekranını iki kez açma, uygulamayı kapatıp yeniden yükleme, yetersiz bakiye, ön koşul atlama, sıfırlama ve aynı savaşa iki kez ödül verme kontrol edilecek. Kasıtlı hızlı yenilginin normal oynamaktan daha verimli olup olmadığı ölçülecek. Tüm düğümler açıldığında da kaynaklar birikmeye devam eder.
+
+## Görsel yön
+
+Referanstaki yüksekten çapraz bakış, ışıklı yeşil vadiler, katmanlı kayalıklar, turkuaz su, sıcak toprak yollar ve parlak büyü efektleri hedeflenir. Özgün silüetler, armalar ve arazi düzeni çizilir. Yeşil Orman’da iki yol, farklı yüksekliklerdeki iki dere kıyısından aynı geçide ulaşır. Saldırı efektleri düşman can çizgilerini örtmez.
+
+Telefonda üst şerit savaş bilgilerini taşır. Alt bölümde şövalye ve eylemler bulunur. Kule seçimiyle açılan panel mevcut ve yeni değerleri yan yana gösterir. Gelişim ağacı ve kule kataloğu savaş dışında tam ekran açılır. Referanstaki mücevher, beş kule ve 12 dalga tasarıma eklenmez.
 
 ## Dokunmatik kontrol
 
@@ -95,12 +130,12 @@ Normal hızda ilk giriş anları verilmiştir. Türler sırayla birer birer seç
 | 5. Altyapı | Godot 4, GDScript, 2D sahneler ve veri tabloları | Android ve iOS deneme derlemeleri, yatay ekran ve kayıt |
 | 6. Kule savunması | Dört kule, on dalga, boss ve sonuç ekranı | Hasar, çarpışma, kaçak, erken çağrı, zafer ve yenilgi |
 | 7. Birlikler | Şövalye, kışla ve takviye | Elle çağrı, engelleme, ölüm ve dönüş |
-| 8. Ekonomi | Altın, odun, taş ve kalıcı deneyim | Tek ödül, yeniden başlatma ve kaydı yükleme |
+| 8. Ekonomi | 25 düğümlü ağaç, kaynaklar ve deneyim | Tek ödül, yeniden başlatma ve kaydı yükleme |
 | 9. Mobil arayüz | Dokunmatik menüler ve savaş ekranı | Farklı ekran oranları, yanlış dokunuş ve arka plan |
 | 10. Yayın hazırlığı | Cihaz testleri ve lisans dökümü | Bölüm süresi, kare hızı, bellek, varlık kökenleri |
 
 Her satır ayrı bir onay noktasıdır. Godot önerisinin gerekçesi iki boyutlu sahnelerle harita, düşman ve kuleleri ayrı ayrı düzenleyebilmek ve ayarları koddan ayırabilmektir. GitHub Pages ileride tarayıcı demosu için kullanılabilir. Mobil cihaz testleri ayrıca yapılır.
 
-**İlk sürüm sonrası.** Dünya 8–10 bölgeye genişler. Her bölgede yeni arazi, yol düzeni, yerel düşmanlar, özel mekanik ve bir boss bulunur. Fetihler görevleri ve müttefikleri açar. Her kuleye üç uzmanlaşma dalı, şövalyeye yetenek ağacı eklenir. Ayrı krallık menüsünde odun ve taşla teknoloji, kahraman ve kule avantajları satın alınır. İsteğe bağlı ödüllü reklamlar ancak reklamsız ilerleme dengesi doğrulandıktan sonra değerlendirilir.
+**İlk sürüm sonrası.** Dünya 8–10 bölgeye genişler. Her bölgede yeni arazi, yol düzeni, yerel düşmanlar, özel mekanik ve bir boss bulunur. Fetihler görevleri ve müttefikleri açar. Her kuleye üç uzmanlaşma dalı, şövalyeye yeni yetenek yolları eklenir. Ayrı krallık menüsünde odun ve taşla teknoloji, kahraman ve kule avantajları satın alınır. İsteğe bağlı ödüllü reklamlar ancak reklamsız ilerleme dengesi doğrulandıktan sonra değerlendirilir.
 
 **Özgünlük.** Her çizim, ses, müzik, yazı tipi ve yazılım bileşeni için kaynak, üretici, kullanım izni ve gerekiyorsa atıf kaydedilir. Kullanım hakkı doğrulanmayan varlık oyuna girmez. İsimler yayından önce ayrıca incelenir.
