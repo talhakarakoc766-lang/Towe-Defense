@@ -1,0 +1,4 @@
+interface:
+  display_name: "Phaser web demosu"
+  short_description: "Yalnızca istenen Phaser 4 demosunun mimarisini planla"
+  default_prompt: "$phaser-2d-game becerisini kullanarak yalnızca istenen Phaser 4 demosunun mimarisini planla."

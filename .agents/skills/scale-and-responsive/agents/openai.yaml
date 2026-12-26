@@ -1,0 +1,4 @@
+interface:
+  display_name: "Phaser 4 ekran uyumu"
+  short_description: "Web demosunu yatay ve dar telefon ekranlarına uyarla"
+  default_prompt: "$scale-and-responsive becerisini kullanarak web demosunu yatay ve dar telefon ekranlarına uyarla."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Phaser 4 animasyonları"
+  short_description: "Web demosunda hareket ve saldırı karelerini denetle"
+  default_prompt: "$animations becerisini kullanarak web demosunda hareket ve saldırı karelerini denetle."

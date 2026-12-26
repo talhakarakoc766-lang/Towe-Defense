@@ -1,0 +1,4 @@
+interface:
+  display_name: "Phaser 4 rotaları"
+  short_description: "Web demosundaki iki patikanın bağlantısını doğrula"
+  default_prompt: "$curves-and-paths becerisini kullanarak web demosundaki iki patikanın bağlantısını doğrula."

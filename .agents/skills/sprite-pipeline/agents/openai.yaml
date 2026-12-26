@@ -1,0 +1,4 @@
+interface:
+  display_name: "Karakter ve kule animasyonları"
+  short_description: "Özgün karakterlerin animasyon karelerini hizala"
+  default_prompt: "$sprite-pipeline becerisini kullanarak özgün karakterlerin animasyon karelerini hizala."

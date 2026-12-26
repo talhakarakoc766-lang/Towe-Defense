@@ -1,0 +1,4 @@
+interface:
+  display_name: "Phaser 4 temelleri"
+  short_description: "Web demosunun motor sürümünü ve sahnelerini kontrol et"
+  default_prompt: "$phaser4-core becerisini kullanarak web demosunun motor sürümünü ve sahnelerini kontrol et."

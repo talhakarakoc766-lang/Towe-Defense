@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mobil savaş arayüzü"
+  short_description: "Mobil arayüzü ve kule menüsünü oyun alanına uyarla"
+  default_prompt: "$game-ui-frontend becerisini kullanarak mobil arayüzü ve kule menüsünü oyun alanına uyarla."

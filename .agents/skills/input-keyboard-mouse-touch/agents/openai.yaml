@@ -1,0 +1,4 @@
+interface:
+  display_name: "Phaser 4 dokunmatik giriş"
+  short_description: "Web demosunda dokunma ve seçim olaylarını denetle"
+  default_prompt: "$input-keyboard-mouse-touch becerisini kullanarak web demosunda dokunma ve seçim olaylarını denetle."

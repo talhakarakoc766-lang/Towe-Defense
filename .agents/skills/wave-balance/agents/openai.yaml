@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dalga ve ekonomi dengesi"
+  short_description: "Dalgaların maliyetini ve düşman sayılarını doğrula"
+  default_prompt: "$wave-balance becerisini kullanarak dalgaların maliyetini ve düşman sayılarını doğrula."

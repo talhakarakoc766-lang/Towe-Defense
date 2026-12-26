@@ -1,0 +1,4 @@
+interface:
+  display_name: "Oynanış ve dokunmatik testi"
+  short_description: "Mobil oyun akışlarını ve dokunmatik kontrolleri doğrula"
+  default_prompt: "$game-playtest becerisini kullanarak mobil oyun akışlarını ve dokunmatik kontrolleri doğrula."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "İki yollu harita"
+  short_description: "İki yolun birleşimini ve kule kurma sınırlarını denetle"
+  default_prompt: "$tower-map becerisini kullanarak iki yolun birleşimini ve kule kurma sınırlarını denetle."
