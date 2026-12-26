@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Zorlu Geçit • Vadi Kuleleri</title>
+<title>Zorlu Geçit • Vadinin Mirası</title>
 <meta name="theme-color" content="#141912">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Zorlu Geçit">
@@ -22,6 +22,52 @@ button{position:absolute;background:transparent;border:0;border-radius:50%;trans
 button:focus-visible{outline:2px solid #fff3af}
 #pause{right:1%;top:2%;transform:none;width:clamp(26px,3%,44px);aspect-ratio:1;background:#241d15b8;color:#ffeab3;border:1px solid #dabb79;font:bold 14px sans-serif}
 </style>
+<style>
+#hall{width:min(94vw,902px);max-height:94dvh;padding:0;border:1px solid #b79759;border-radius:14px;background:linear-gradient(150deg,#2a312a,#191d1d 55%,#1d2425);color:#f8e5bb;box-shadow:0 10px 60px #0009;font:14px system-ui;overscroll-behavior:contain}
+#hall::backdrop{background:#0c100fc9}
+#hall button,#gems{position:static;transform:none;font:600 13px system-ui;color:#eed7a3;background:#302c23;border:1px solid #746345;padding:9px 12px;border-radius:7px}
+#hall button:disabled{opacity:1;cursor:default}
+#gems{position:absolute;left:1%;top:1%;background:#172b28ef;color:#98f4dd;border-color:#79ae91;box-shadow:0 2px 4px #0005}
+#hall header,#hall footer{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#191d19;border-bottom:1px solid #5e583f}
+#hall header{position:sticky;top:0;z-index:5}
+#hall footer{justify-content:space-between;border-top:1px solid #5e583f;flex-wrap:wrap}
+#hall h2{font: bold 23px Georgia,serif;margin:0 auto 0 0}
+#hall .mint,#hall em{color:#89edd0;font-weight:bold;font-style:normal}
+#hall .primary,#hall button.active{background:#284e41;border-color:#8ecabb;color:#c2ffe9}
+#hall section{padding:14px 18px}
+#hall small{font-size:12px;color:#d1cbb7;line-height:1.45}
+#hall .layout{display:grid;grid-template-columns:155px 1fr;gap:18px}
+#hall aside{display:flex;flex-direction:column;gap:5px}
+#hall aside button{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:7px 9px;white-space:nowrap}
+#hall .limbs{min-width:0}
+#hall .twig{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;position:relative;margin:10px 0}
+#hall .node{position:relative;width:100%;background:#282e2b;text-align:left;padding:9px 12px;line-height:1.4;border-color:#6a6b55}
+#hall .node:nth-child(1),#hall .node:nth-child(n+4){grid-column:1/3;justify-self:center;width:73%}
+#hall .node.blocked{background:#1c211e;border-color:#484b3d;color:#b6b39d}
+#hall .node.ready{background:linear-gradient(115deg,#234638,#24332c);border-color:#6fc0a1}
+#hall .node.done{border-color:#e0b366;background:#433825}
+#hall .node span{float:right;color:#91e5d6;margin-left:5px}
+#hall .node small{display:block;margin-top:3px}
+#hall .node:nth-child(5){border-color:#ab8959}
+#hall .twig:before{content:'';position:absolute;left:24%;right:24%;top:10%;height:51%;border:2px solid #9d8b57;border-radius:12px}
+#hall .twig:after{content:'';position:absolute;left:50%;top:57%;height:28%;border-left:2px solid #9d8b57;z-index:0}
+#hall .node{z-index:1}
+#hall .summary{display:flex;gap:10px;align-items:center;background:#111a175c;padding:5px 12px;border-radius:8px}
+#hall .summary canvas{width:56px;height:77px;image-rendering:pixelated}
+#hall table{width:100%;text-align:right;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+#hall td,#hall th{border-bottom:1px solid #ffffff20;padding:9px 3px}
+#hall td:first-child,#hall th:first-child{text-align:left}
+#hall select{background:#232a24;color:#ffe0a5;padding:6px;border:1px solid #836e4e;border-radius:6px}
+@media(max-width:740px){
+#hall .layout{display:block}#hall aside{flex-direction:row;overflow:auto;padding-bottom:7px}#hall aside button{flex-shrink:0}
+#hall .node:nth-child(n){width:100%;padding:8px;font-size:12px}
+#hall .node small{font-size:11px}#hall h2{font-size:18px}#hall section,#hall header,#hall footer{padding:10px}#hall .summary canvas{width:41px;height:56px}
+#gems{font-size:10px;padding:6px}#hall .twig{gap:15px 6px}}
+@media(max-width:740px) and (orientation:landscape){#gems{top:auto;bottom:2%}}
+@media(orientation:portrait) and (max-width:700px){#gems{top:auto;bottom:calc(100% + 74px);left:50%;transform:translateX(-50%);font-size:13px;white-space:nowrap}}
+</style>
+<dialog id="hall"></dialog>
+
 <main><canvas width="1536" height="864" aria-label="Değirmen Vadisi"></canvas><button id="pause" aria-label="Duraklat">Ⅱ</button></main>
 <style>
 body{font-family:system-ui;color:#ffedbe}
@@ -566,14 +612,73 @@ const waves=[
  ['Ork kralı',[11,5,12,6,14,15,17],3,.83,1.40,180],
  ['Magma lejyonu',[13,8,4,11,16,17,18],3,.96,1.46,0]
 ].map(([name,pack,n,gap,life,gold])=>({name,gap,life,gold,ids:Array.from({length:n},(_,k)=>pack.filter(i=>i<16||k===n-1)).flat()}));
+// Permanent upgrades are copied into a run before the first wave.
+const specialties=[
+ ['Çifte yay','Her 3. ok iki kat hasar verir.'],
+ ['Zırh kıran','Zırhı tamamen deler.'],
+ ['Kor yağmuru','Hedefin çevresindeki 62 px içinde de yanma başlar.'],
+ ['Kuşatma','Patlama yarıçapı 78 → 114 px.'],
+ ['Ruh avcısı','Mini boss ve boss hasarı +%80.'],
+ ['Derin don','Yavaşlatma %60 olur ve 3 sn sürer.'],
+ ['Fırtına ağı','Zincir 5 hedefe kadar sıçrar.']
+];
+const branches=types.map((v,i)=>[v.name,[
+ ['Ustalık','Hasar +%12',4],['Gözcü','Menzil +10 px',3],['Talim','Atış aralığı −%6',3],
+ ['İşçilik','Yükseltme maliyeti −%8',2],[...specialties[i],1]
+]]);
+branches.unshift(['Kale',[
+ ['Taş sur','Başlangıç ve azami can +1',4],['Cephanelik','Tüm kulelere +%6 hasar',3],['İşaret feneri','Tüm kulelere +6 px menzil',3],
+ ['Tamir ekibi','2–7. dalga sonunda +1 onarım',2],['Son burç','İlk ölümcül geçişte 3 canla kurtul. Bir kez.'] 
+]],['Hazine',[
+ ['Erzak','Başlangıç altını +15',4],['Ganimet','Her yenilen düşman +1 altın',3],['Kervan','1–7. dalga sonunda +15 altın',3],
+ ['Lonca','Satış iadesi +10 yüzde puan',2],['Taç darphanesi','Her 5. öldürme +20 altın.']
+]]);
+const KEY='zorlu.vadi.legacy.1';
+let storageOK=true;
+const legacy={gems:0,levels:Array(45).fill(0),wins:0,best:0,kills:0,tier:0,unlocked:0,last:null};
+try{let data=JSON.parse(localStorage.getItem(KEY));if(data&&Array.isArray(data.levels)&&data.levels.length===45)Object.assign(legacy,data)}catch{storageOK=false}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(legacy))}catch{storageOK=false}}
+let ranks=[],tier=0,rows=[],runKills=0,earned=0,rescue=false,selected=0;
+function rank(b,j){return demo?0:ranks[5*b+j]||0}
+function takeBuild(){ranks=legacy.levels.slice();tier=legacy.tier}
+function maxLife(){return 8+rank(0,0)}
+function startingGold(){return 205+rank(1,0)*15}
+function strength(w){return w.life*[1.22,1.38,1.47,1.49,1.54,1.57,1.6,1.63][waves.indexOf(w)]*(1+tier*.32)}
+function improveCost(o){return round(types[o.i].cost*(.6+.23*o.lv)*(1-.08*rank(o.i+2,3)))}
+function value(e){
+ const weight=e.hp*(1+e.armor/100)+e.speed*.55;
+ return (weight<100?1:weight<175?2:weight<300?3:weight<600?5:weight<1000?7:18)+floor((wave-1)/3)+tier
+}
+function killReward(a){
+ let row=rows.at(-1),v=value(a.e);
+ row.k++;row.g+=v;row.loot??={};row.loot[a.i]=(row.loot[a.i]||0)+v;row.count[a.i]=(row.count[a.i]||0)+1;runKills++;earned+=v;
+ legacy.gems+=v;legacy.kills++;
+ cash+=Math.ceil(a.e.reward*.28)+rank(1,1)+(rank(1,4)&&runKills%5===0?20:0);
+ save()
+}
+function settle(){
+ let r=rows.at(-1);r.passed=hp>0;r.lost=lost;
+ if(hp>0){legacy.best=Math.max(legacy.best,wave);if(won){legacy.wins++;legacy.unlocked=Math.min(4,Math.max(legacy.unlocked,tier+1))}}
+ if(!hp||won){legacy.last={won,rows,earned,runKills,tier};report()}
+ save()
+}
+function price(b,j){
+ let n=legacy.levels[b*5+j];
+ return [[6,22,54,115],[28,65,150],[34,80,180],[85,210],[340]][j][n]
+}
+function allowed(b,j){
+ let l=legacy.levels.slice(b*5,b*5+5);
+ return [true,l[0]>=1,l[0]>=1,l[1]>=1&&l[2]>=1,l[0]>=3&&l[1]>=2&&l[2]>=2&&l[3]>=1][j]
+}
+
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 function place(slot,i,lv=1){let [x,y]=sites[slot];built.set(slot,{slot,x,y,i,lv,spent:types[i].cost,wait:0,shot:-5});buttons[slot].setAttribute('aria-pressed',true)}
 function spawn(i,d,side){
- let path=paths[side],e=ENEMIES[i],o={i,e,path,d,maxhp:demo?e.hp:round(e.hp*waves[wave-1].life),hp:demo?e.hp:round(e.hp*waves[wave-1].life),slow:-1,burn:-1,flash:-1,walk:0};position(o);army.push(o)
+ let path=paths[side],e=ENEMIES[i],o={i,e,path,d,maxhp:demo?e.hp:round(e.hp*strength(waves[wave-1])),hp:demo?e.hp:round(e.hp*strength(waves[wave-1])),slow:-1,burn:-1,flash:-1,walk:0};position(o);army.push(o)
 }
 function position(o){[o.x,o.y]=o.d<0?o.path.at(o.path.len+o.d):endPath.at(o.d)}
 function resetGame(show){
- accumulator=0;bonus=repair=lost=0;demo=show;cash=245;hp=10;wave=0;active=won=false;army=[];shots=[];sparks=[];queue=[];built.clear();serial=0;timer=0;
+ accumulator=0;bonus=repair=lost=0;demo=show;takeBuild();rows=[];runKills=earned=0;rescue=false;cash=startingGold();hp=maxLife();wave=0;active=won=false;army=[];shots=[];sparks=[];queue=[];built.clear();serial=0;timer=0;
  buttons.forEach(b=>b.setAttribute('aria-pressed',false));
  if(show){
  [0,3,5,6,8,9,10].forEach((slot,i)=>place(slot,[0,2,5,4,6,1,3][i],2));
@@ -582,6 +687,7 @@ function resetGame(show){
  paused=false;pause.textContent='Ⅱ';pause.setAttribute('aria-label','Duraklat');hud();render(t)
 }
 function hud(){
+ syncGems();
  updateBrief();
  let status=demo?'Tanıtım · 7 kule':(hp<=0?'Kale düştü':won?'Zafer!':'♥ '+hp+'   •   '+cash+' altın   •   '+wave+'/8');
  if($('stats').textContent!==status)$('stats').textContent=status;let action=demo?'Oyuna başla':hp<=0||won?'Yeniden oyna':active?'Dalga sürüyor':'Dalga '+(wave+1)+'  ▶';
@@ -591,13 +697,13 @@ function hud(){
 $('go').onclick=()=>{
  if(demo||won||hp<=0){resetGame(false);return}
  if(paused)pause.click();
- queue=waves[wave++].ids.slice();serial=0;lost=bonus=repair=0;for(let o of built.values())o.wait=0;
+ rows.push({k:0,g:0,lost:0,count:{}});queue=waves[wave++].ids.slice();serial=0;lost=bonus=repair=0;for(let o of built.values())o.wait=0;
  active=true;timer=0;hud()
 };
 $('reset').onclick=()=>{if(demo)resetGame(true);else if(!wave||won||hp<=0||confirm('Mevcut savunmayı silip baştan başlamak istiyor musun?'))resetGame(false)};
 $('speed').onclick=()=>{rate=rate===1?2:rate===2?3:1;$('speed').textContent=rate+'×'};
-function range(o){return types[o.i].range+(o.lv-1)*14}
-function damage(o){return Math.round(types[o.i].power*1.46**(o.lv-1))}
+function range(o){return types[o.i].range+(o.lv-1)*14+rank(0,2)*6+rank(o.i+2,1)*10}
+function damage(o){return Math.round(types[o.i].power*1.46**(o.lv-1)*(1+.06*rank(0,1))*(1+.12*rank(o.i+2,0)))}
 function openShop(slot){
  if(!demo&&(hp<=0||won))return;
  choice=slot;let o=built.get(slot);cards.replaceChildren();
@@ -605,7 +711,7 @@ function openShop(slot){
  function option(i,lv,label,cost,action){
  let b=document.createElement('button'),a=types[i];
  b.append(art(i,lv,t,true).cloneNode());b.firstChild.getContext('2d').drawImage(art(i,lv,t,true),0,0);
- let f={i,lv};b.insertAdjacentHTML('beforeend','<b>'+label+'</b><small>'+a.info+'</small><small>'+damage(f)+' hasar · '+range(f)+' menzil</small><span>'+(cost<0?'+'+(-cost):cost)+' altın</span>');
+ let f={i,lv};if(rank(i+2,4))b.insertAdjacentHTML('beforeend','<small class="ability">◆ '+specialties[i][0]+'</small>');b.insertAdjacentHTML('beforeend','<b>'+label+'</b><small>'+(rank(i+2,4)?specialties[i][1]:a.info)+'</small><small>'+damage(f)+' hasar · '+range(f)+' menzil</small><span>'+(cost<0?'+'+(-cost):cost)+' altın</span>');
  b.disabled=!demo&&(cash<cost||(cost<0&&built.size===1&&cash-cost<65));
  b.onpointerenter=()=>{render(t);ring(slot,range(f))};
  b.onclick=()=>{if(!demo)cash-=cost;action();if(built.has(slot))built.get(slot).raised=t;panel.close();hud();render(t)};
@@ -613,9 +719,9 @@ function openShop(slot){
  }
  if(!o)types.forEach((a,i)=>option(i,1,a.name,a.cost,()=>place(slot,i)));
  else{
- let cost=Math.round(types[o.i].cost*(.6+.23*o.lv));
+ let cost=improveCost(o);
  if(o.lv<5)option(o.i,o.lv+1,'Yükselt · Sv. '+(o.lv+1),cost,()=>{o.lv++;o.spent+=cost});
- option(o.i,o.lv,'Sat · Sv. '+o.lv,-Math.floor(o.spent*(wave?.7:1)),()=>{built.delete(slot);buttons[slot].setAttribute('aria-pressed',false)})
+ option(o.i,o.lv,'Sat · Sv. '+o.lv,-Math.floor(o.spent*(wave?.7+rank(1,3)*.1:1)),()=>{built.delete(slot);buttons[slot].setAttribute('aria-pressed',false)})
  }
  panel.showModal();render(t)
 }
@@ -624,22 +730,22 @@ function ring(slot,r){let [x,y]=sites[slot];oval(x,y,r,r,'#ffe69d14');oval(x,y,r
 function impact(q){
  const {target:v,i,power:P}=q;
  let targets=[v];
- if(i===3||i===5)targets=army.filter(a=>dist(a,v)<=78);
- if(i===6)while(targets.length<3){
+ if(i===3||i===5)targets=army.filter(a=>dist(a,v)<=(i===3&&rank(5,4)?114:78));
+ if(i===6)while(targets.length<(rank(8,4)?5:3)){
  let next=army.filter(a=>a.hp>0&&!targets.includes(a)&&dist(a,targets.at(-1))<138).sort((a,b)=>dist(a,targets.at(-1))-dist(b,targets.at(-1)))[0];
  if(!next)break;targets.push(next)
  }
  let x=q.x,y=q.y;if(i===3||i===5)sparks.push({x:v.x,y:v.y-23,ox:x,oy:y,i,at:t});
  for(let a of targets){
  if(a.hp<=0||a.escape)continue;
- a.hp-=P*(1-(i>=4?0:a.e.armor*(i===1?.005:.01)));a.flash=t+.09;
- if(i===2){a.burn=t+3;a.dps=P*.48}
- if(i===5)a.slow=t+2;if(i===3||i===5)continue;
+ a.hp-=P*(i===4&&rank(6,4)&&a.i>=8?1.8:1)*(1-(i>=4||i===1&&rank(3,4)?0:a.e.armor*(i===1?.005:.01)));a.flash=t+.09;
+ if(i===2){for(let n of rank(4,4)?army.filter(n=>dist(n,a)<62):[a]){n.burn=t+3;n.dps=P*.48}}
+ if(i===5)a.slow=t+2+rank(7,4);if(i===3||i===5)continue;
  sparks.push({x:a.x,y:a.y-23,ox:x,oy:y,i,at:t});x=a.x;y=a.y-23
  }
 }
 function tick(dt){
- if(won||hp<=0||(!demo&&!active))return;
+ if(won||hp<=0||(!demo&&!active)){if(sparks.length)sparks=sparks.filter(a=>t-a.at<.45);return;}
  if(demo||queue.length){
  timer-=dt;
  if(timer<=0){
@@ -648,8 +754,8 @@ function tick(dt){
  }}
  for(let a of army){
  if(a.burn>t)a.hp-=dt*a.dps;
- let dx=(demo?64:a.e.speed*1.55)*dt*(a.slow>t?.55:1);a.walk+=dx;a.d+=dx;position(a);
- if(a.d>=endPath.len&&a.hp>0){if(!demo)lost++;if(!demo)hp=Math.max(0,hp-(a.i>=16?5:a.i>=8?2:1));a.escape=true}
+ let dx=(demo?64:a.e.speed*1.55)*dt*(a.slow>t?.55-.15*rank(7,4):1);a.walk+=dx;a.d+=dx;position(a);
+ if(a.d>=endPath.len&&a.hp>0){if(!demo)lost++;if(!demo)hp=Math.max(0,hp-(a.i>=16?5:a.i>=8?2:1));if(!hp&&!rescue&&rank(0,4)){hp=3;rescue=true}a.escape=true}
  }
  for(let o of built.values()){
  o.wait-=dt;
@@ -658,18 +764,18 @@ function tick(dt){
  const i=o.i,a=types[i],x=o.x,y=o.y-origins[i]-o.lv*2;
  o.angle=Math.atan2(v.y-23-y,v.x-x);
  if(o.wait>0)continue;
- o.wait=a.delay;o.shot=t;
- shots.push({x,y,i,target:v,power:damage(o)*(demo?.69:1),start:t,dur:i===6?0:Math.max(.16,dist(o,v)/(i===3?390:540))})
+ o.wait=a.delay*(1-.06*rank(i+2,2));o.shots=(o.shots||0)+1;o.shot=t;
+ shots.push({x,y,i,target:v,power:damage(o)*(i===0&&rank(2,4)&&o.shots%3===0?2:1)*(demo?.69:1),start:t,dur:i===6?0:Math.max(.16,dist(o,v)/(i===3?390:540))})
  }
  shots=shots.filter(q=>{if(t-q.start<q.dur)return true;impact(q);return false});
  army=army.filter(a=>{
  if(a.escape)return false;
  if(a.hp>0)return true;
- if(!demo)cash+=Math.ceil(a.e.reward*.28);sparks.push({i:7,x:a.x,y:a.y-18,at:t});return false
+ if(!demo)killReward(a);sparks.push({i:7,gems:demo?0:value(a.e),x:a.x,y:a.y-18,at:t});return false
  });
  sparks=sparks.filter(a=>t-a.at<.45);
- if(hp<=0){active=false;shots=[]}
- if(active&&!queue.length&&!army.length){active=false;won=wave===8;bonus=waves[wave-1].gold;cash+=bonus;repair=wave>=4&&!won?Math.min(1,10-hp):0;hp+=repair;shots=[]}
+ if(hp<=0){active=false;shots=[];settle()}
+ if(active&&!queue.length&&!army.length){active=false;won=wave===8;bonus=waves[wave-1].gold+(won?0:15*rank(1,2));cash+=bonus;repair=wave>=2&&!won?Math.min((wave>=4?1:0)+rank(0,3),maxLife()-hp):0;hp+=repair;shots=[];settle()}
  if(!demo)hud()
 }
 function unit(o){
@@ -729,7 +835,7 @@ function effects(){
  }glow(x,y,39,'#a8defd');star(x,y,17,'#fff')
  }
  if(i===3){
- oval(x,y+17,77*Math.sqrt(f),36*Math.sqrt(f),'#ffc263',3);
+ oval(x,y+17,(rank(5,4)?114:77)*Math.sqrt(f),(rank(5,4)?53:36)*Math.sqrt(f),'#ffc263',3);
  for(let j=0;j<8;j++){
  let X=x+cos(j*5)*f*46,Y=y+sin(j*5)*f*29-f*22,R=7+f*11;
  oval(X,Y,R,R,f>.53?'#776551':'#ba451b');oval(X-2,Y-3,R*.74,R*.74,f>.53?'#b8a590':'#ff962d')
@@ -749,7 +855,10 @@ function effects(){
  glow(x,y,44,'#c066fd');oval(x,y,R,R,'#ddb6ff',2);
  for(let j=0;j<6;j++){let b=t*4+j*PI/3;line(x+R*cos(b),y+R*sin(b),x+R*cos(b+2*PI/3),y+R*sin(b+2*PI/3),1.5,'#f2dfff');star(x+R*cos(b),y+R*sin(b),4,'#fff')}
  }
- if(i===7){let Y=y-46*f;oval(x,Y,6,7,'#945320');oval(x,Y-1,5,6,'#ffc957');rect(x-2,Y-4,2,7,'#ffffbd')}
+ if(i===7&&q.gems){
+ let v=y-60*f;c.save();c.translate(x,v);c.rotate(.785);rect(-6,-6,12,12,'#153c36');rect(-5,-5,10,10,'#3ddab1');rect(-4,-4,5,5,'#d8fff7');c.restore();
+ c.font='bold 16px system-ui';c.lineWidth=3;c.strokeStyle='#17281d';c.strokeText('+'+q.gems,x+10,v+5);c.fillStyle='#adffe8';c.fillText('+'+q.gems,x+10,v+5)
+ }else if(i===7){let Y=y-46*f;oval(x,Y,6,7,'#945320');oval(x,Y-1,5,6,'#ffc957');rect(x-2,Y-4,2,7,'#ffffbd')}
  for(let j=0;j<9;j++){
  let b=j*2.4,k=f*(18+j*2);
  line(x+cos(b)*k,y+sin(b)*k,x+cos(b)*(k+6),y+sin(b)*(k+6),2,j%2?col:'#fff3c6')
@@ -772,26 +881,78 @@ function updateBrief(){
  scout.hidden=demo;
  if(demo)return;
  const n=active||won||hp<=0?wave-1:wave,w=waves[n];
- let text=active?w.name+'  ·  Kalan '+(queue.length+army.length):
- (won||hp<=0?'Sonuç  ·  '+wave+'/8':(wave?'+'+bonus+' altın'+(repair?'  +1 can':'')+'   |   ':'')+w.name+'  ·  '+w.ids.length+' düşman')+'   ›';
+ let text=active?w.name+'  ·  Kalan '+(queue.length+army.length)+' · +'+rows.at(-1).g+' ◆':
+ (won||hp<=0?'Sonuç  ·  '+wave+'/8':(wave?'+'+bonus+' altın · +'+rows.at(-1).g+' ◆'+(repair?'  +1 can':'')+'   |   ':'')+w.name+'  ·  '+w.ids.length+' düşman')+'   ›';
  if(text!==scout.textContent)scout.textContent=text
 }
 scout.onclick=()=>{
- let n=active||won||hp<=0?wave-1:wave,w=waves[n];
+ if(hp<=0||won){report();return}let n=active?wave-1:wave,w=waves[n];
  heading.textContent=(n+1)+'. dalga · '+w.name;
  cards.replaceChildren();
  let intro=document.createElement('div');intro.className='intro';
  intro.textContent=(wave&&!active?'Son dalgada kaleye ulaşan düşman sayısı '+lost+'. ':'')+
  (n<3?'İki yol aynı anda tehdit altında. İlk dalgadan önce satışta tam iade var.':n<7?'Dalgayı tamamlayınca kalen eksikse 1 can onarılır.':'Son üç komutanın her biri kalene 5 hasar verir.')+
- (w.gold?' Dalga ödülü '+w.gold+' altın.':'');
+ (w.gold?' Dalga ödülü '+(w.gold+15*rank(1,2))+' altın.':'');
  cards.append(intro);
  for(let i of new Set(w.ids)){
  let a=ENEMIES[i],b=document.createElement('div');b.className='enemy';
- b.innerHTML='<b>'+w.ids.filter(v=>v===i).length+' × '+a.name+'</b><small>'+round(a.hp*w.life)+' can · %'+a.armor+' zırh</small><small>Kale hasarı '+(i>=16?5:i>=8?2:1)+'</small>';
+ b.innerHTML='<b>'+w.ids.filter(v=>v===i).length+' × '+a.name+'</b><small>'+round(a.hp*strength(w))+' can · %'+a.armor+' zırh</small><small>Kale hasarı '+(i>=16?5:i>=8?2:1)+'</small>';
  let icon=document.createElement('canvas');icon.width=icon.height=80;icon.getContext('2d').drawImage(getEnemyFrame(a.id,1),0,0);b.prepend(icon);cards.append(b)
  }
  panel.showModal()
 }
+const hall=$('hall'),gems=document.createElement('button');
+gems.id='gems';main.append(gems);gems.onclick=()=>tree();
+function syncGems(){
+ let text='◆ '+legacy.gems+' · Evrim';
+ if(gems.textContent!==text)gems.textContent=text
+}
+function showHall(title,body,actions){
+ hall.innerHTML='<header><h2>'+title+'</h2><b class="mint">◆ '+legacy.gems+'</b><button id="leave" aria-label="Kapat">✕</button></header><section>'+body+'</section><footer>'+actions+'</footer>';
+ $('leave').onclick=()=>hall.close();
+ if(!hall.open)hall.showModal();hall.scrollTop=0
+}
+function again(){hall.close();resetGame(false)}
+function report(){
+ let h=legacy.last;if(!h)return;
+ let rowsHTML=h.rows.map((r,j)=>'<tr><td>'+(j+1)+'. '+waves[j].name+'</td><td>'+r.k+'</td><td>'+r.lost+'</td><td><em>+'+r.g+'</em></td></tr>').join('');
+ let details='<details><summary style="cursor:pointer;color:#a0e7d3;margin:12px 0">Düşmanlara göre mücevher dökümü</summary><table><tr><th>Düşman</th><th>Adet</th><th>Toplam</th></tr>'+ENEMIES.map((a,i)=>{
+ let k=h.rows.reduce((sum,r)=>sum+(r.count[i]||0),0),v=h.rows.reduce((sum,r)=>sum+(r.loot?.[i]||0),0);
+ return k?'<tr><td>'+a.name+'</td><td>'+k+'</td><td><em>+'+v+' ◆</em></td></tr>':''
+ }).join('')+'</table></details>';
+ let tally=ENEMIES.map((a,i)=>h.rows.reduce((total,r)=>total+(r.count[i]||0),0));
+ showHall(h.won?'Vadi savunuldu':'Kale düştü',
+ '<div class="summary"><strong>'+h.runKills+' düşman yenildi</strong><em>+'+h.earned+' mücevher</em></div><table><thead><tr><th>Dalga</th><th>Yenilen</th><th>Geçen</th><th>◆</th></tr></thead>'+rowsHTML+'</table><p>Temel '+tally.slice(0,8).reduce((a,b)=>a+b,0)+' · Mini boss '+tally.slice(8,16).reduce((a,b)=>a+b,0)+' · Boss '+tally.slice(16).reduce((a,b)=>a+b,0)+'</p>'+details+'<small>Düşman canı, zırhı ve hızı ödülü belirler. İleri dalgalarda ve daha yüksek zorluklarda ek mücevher kazanırsın. '+(storageOK?'Kazancın bakiyene eklendi.':'Tarayıcı kayda izin vermedi. İlerleme bu sekmeyle sınırlı.')+'</small>',
+ '<button id="retry">Yeni oyun</button><button class="primary" id="evolve">Evrim ağacına git →</button>');
+ $('retry').onclick=again;$('evolve').onclick=()=>tree()
+}
+function tree(keep=false){
+ let oldScroll=keep?hall.scrollTop:0,oldX=hall.querySelector('aside')?.scrollLeft||0;
+ let b=selected,lv=legacy.levels,canSpend=demo||!wave||won||hp<=0;
+ let tabs=branches.map(([name],j)=>'<button data-branch="'+j+'" class="'+(j===b?'active':'')+'">'+name+' <small>'+lv.slice(j*5,j*5+5).reduce((a,v)=>a+v,0)+'/13</small></button>').join('');
+ let cardsHTML=branches[b][1].map(([name,info,limit=1],j)=>{
+ let n=lv[5*b+j],cost=price(b,j),done=n>=limit,locked=!allowed(b,j),ready=canSpend&&!locked&&!done&&legacy.gems>=cost;
+ let req=['','İlk yetenek 1','İlk yetenek 1','İki kol da 1','Kök 3 · kollar 2 · alt düğüm 1'][j];
+ return '<button data-j="'+j+'" class="node '+(done?'done':ready?'ready':locked?'blocked':'')+'" '+(ready?'':'disabled')+'><span>'+(done?'✓':cost+' ◆')+'</span>'+name+' '+n+'/'+limit+'<small>'+info+(limit>1?' / kademe':'')+(locked?'<br>Gerekli · '+req:'')+'</small></button>'
+ }).join('');
+ let tierUI='<select id="tier" aria-label="Sefer zorluğu" '+(canSpend?'':'disabled')+'>'+['Vadi','Gece','Fırtına','Kuşatma','Kıyamet'].map((n,j)=>'<option value="'+j+'" '+(legacy.tier===j?'selected':'')+(j>legacy.unlocked?' disabled':'')+'>'+n+(j?' · +%'+32*j+' can':'')+(j>legacy.unlocked?' 🔒':'')+'</option>').join('')+'</select>';
+ showHall('Evrim ağacı','<div class="layout"><aside>'+tabs+'</aside><div class="limbs"><div class="summary"><div id="portrait"></div><div><strong>'+branches[b][0]+' · Toplam '+lv.reduce((a,v)=>a+v,0)+'/117 kademe</strong><br><small>'+(canSpend?'Yeşil yeteneğe dokunarak satın al. En yüksek zorluğu bitirerek yenisini aç.':'Savaş sırasında inceleyebilirsin. Satın almak için seferin bitmesini bekle.')+'</small></div></div><div class="twig">'+cardsHTML+'</div><small>'+(storageOK?'İlerleme bu tarayıcıda saklanır.':'Kayıt kapalı. Bu sekmeyi kapatırsan ilerlemen silinir.')+' · '+legacy.kills+' düşman · '+legacy.wins+' zafer</small></div></div>',
+ tierUI+(legacy.last&&canSpend?'<button id="historyBtn">Son sonuç</button>':'')+'<button class="primary" id="back">'+(demo||hp<=0||won?'Yeni oyun':'Haritaya dön')+'</button>');
+ if(b>1){let stamp=document.createElement('canvas');stamp.width=128;stamp.height=176;stamp.getContext('2d').drawImage(art(b-2,Math.min(5,lv[b*5]+1),t,true),0,0);$('portrait').append(stamp)}
+ hall.querySelectorAll('[data-branch]').forEach(button=>button.onclick=()=>{selected=+button.dataset.branch;tree(true)});
+ hall.querySelectorAll('[data-j]').forEach(button=>button.onclick=()=>{
+ let j=+button.dataset.j,n=5*b+j,cost=price(b,j);
+ if(!canSpend||!allowed(b,j)||!cost||legacy.gems<cost||lv[n]>=(branches[b][1][j][2]||1))return;
+ legacy.gems-=cost;legacy.levels[n]++;save();
+ if(!wave&&!demo){let start=startingGold();takeBuild();cash+=startingGold()-start;hp=maxLife()}
+ hud();tree(true)
+ });
+ $('tier').onchange=()=>{legacy.tier=+$('tier').value;save();if(!wave){tier=legacy.tier;updateBrief()}};
+ if($('historyBtn'))$('historyBtn').onclick=report;
+ $('back').onclick=demo||hp<=0||won?again:()=>hall.close();
+ hall.scrollTop=oldScroll;hall.querySelector('aside').scrollLeft=oldX
+}
+
 function render(time){
  t=time;c.drawImage(map,0,0);wind();water();wheel();life();
  sites.forEach(([x,y],i)=>{
@@ -804,7 +965,7 @@ function render(time){
  battle();
 }
 function frame(now){
- if(now-last>=1000/60-1){if(!paused&&!panel.open){accumulator+=Math.min(.1,(now-last)/1000)*rate;while(accumulator>=1/30){accumulator-=1/30;t+=1/30;tick(1/30)}render(t)}last=now}
+ if(now-last>=1000/60-1){if(!paused&&!panel.open&&!hall.open){accumulator+=Math.min(.1,(now-last)/1000)*rate;while(accumulator>=1/30){accumulator-=1/30;t+=1/30;tick(1/30)}render(t)}last=now}
  requestAnimationFrame(frame)
 }
 map.onload=()=>{resetGame(true);requestAnimationFrame(frame)};
