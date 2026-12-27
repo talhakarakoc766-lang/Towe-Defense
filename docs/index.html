@@ -587,14 +587,62 @@ const types=[
  ['storm','Yıldırım',155,199,32,1.24,'#82aaff','Üç hedefe zincirleme hasar']
 ].map(([id,name,cost,range,power,delay,color,info])=>({id,name,cost,range,power,delay,color,info}));
 // Valley sprite workshop. Anchor (64,148), native pixel density.
-const molds=new Map(), spriteFrames=new Map(),origins=[65,83,90,60,123,94,98];
+const molds=new Map(), spriteFrames=new Map(),origins=[65,92,90,60,123,94,98];
+// Arbaletçi — döner kundak, çelik yay ve çift kurma makarası
+function ballista(g,x,y,L,angle=-1.15,age=5){
+ const edge='#211b19',steel='#546064',rim='#cad4c9',gold='#e9b753',ivory='#fff2bc',oak='#99572f',pine='#297064';
+ const draw=Math.min(1,Math.max(0,(age-.12)/.66)),kick=Math.max(0,1-age*5);
+ const width=46+2*L,tip=9-draw*11,clip=7-32*draw;
+ function shape(k,...pts){g.beginPath();for(let j=0;j<pts.length;j+=2)g.lineTo(pts[j],pts[j+1]);g.closePath();g.fillStyle=k;g.fill()}
+ function bar(x,y,w,h,k){g.fillStyle=k;g.fillRect(x,y,w,h)}
+ function wire(x,y,X,Y,w,k){g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.strokeStyle=k;g.lineWidth=w;g.stroke()}
+ function pin(x,y,r,k){g.fillStyle=k;g.beginPath();g.arc(x,y,r,0,tau);g.fill()}
+ g.save();g.translate(x,y);g.scale(1,.79);g.rotate(Math.atan2(sin(angle)/.79,cos(angle))+PI/2);g.translate(0,kick*6);
+ // Drop shadows on the stock and the underside of each laminated limb
+ for(let s of [-1,1]){
+ g.save();g.scale(s,1);
+ for(let [a,b,k] of [[6,3,edge],[5,1,'#583421'],[4,-1,oak],[2,-3,'#dc9753']])
+ shape(k,6,-13-a+b,25,-14-a+b,40,-10-a+b,width,-tip-a*.5+b,width,-tip+a*.5+b,39,-10+a+b,24,-14+a+b,6,-13+a+b);
+ shape(edge,7,-23,24,-22,34,-17,27,-6,8,-4);
+ shape(L>=4?'#ae742f':steel,8,-21,23,-20,31,-16,26,-8,8,-6);
+ shape(L>=4?ivory:rim,9,-21,23,-20,31,-16,23,-17,9,-18);
+ shape('#243636',13,-16,26,-15,24,-11,13,-10);
+ if(L>=3){shape(edge,27,-17,40,-24,37,-14,30,-10);shape(L===5?'#77ece7':gold,29,-16,38,-21,35,-15,31,-12)}
+ for(let [a,b,d] of [[20,-13,5],[width,-tip,4]]){
+ pin(a,b,d+1,edge);pin(a,b,d,gold);pin(a,b,d-1,'#926335');pin(a-1,b-1,1.7,ivory)
+ }
+ wire(width,-tip,0,-clip,3,edge);wire(width,-tip,0,-clip,1.4,ivory);
+ if(L>=2){wire(10,15,23,-6,6,edge);wire(10,15,23,-6,3,L>=4?gold:rim)}
+ g.restore()
+ }
+ shape(edge,-10,-27,10,-27,10,19,6,32,-6,32,-10,19);
+ bar(-8,-25,16,47,oak);bar(-8,-25,2,45,'#edb56b');bar(-4,-25,9,47,edge);
+ for(let v of [-24,-5,17,23]){
+ bar(-10,v,20,6,edge);bar(-9,v+1,18,3,L>=3?gold:steel);bar(-9,v+1,17,1,ivory)
+ }
+ for(let s of [-1,1]){
+ bar(6*s-1,-21,2,39,L===5?'#6bded1':rim);
+ pin(s*10,16,5,edge);pin(s*10,16,3,gold);pin(s*10,16,1,edge)
+ }
+ pin(0,25,6,edge);pin(0,25,4,L===5?'#76fff5':pine);pin(-1,24,1.6,ivory);
+ if(draw>.56){
+ let v=round(8*(1-draw));g.translate(0,v);
+ bar(-3,-36,6,56,edge);bar(-2,-36,4,55,'#c67a31');bar(-2,-35,2,53,ivory);
+ for(let s of [-1,1]){wire(0,11,s*5,19,4,edge);wire(0,11,s*5,19,2,gold)}
+ shape(edge,0,-53,10,-32,0,-35,-10,-32);
+ shape(L===5?'#70fffe':rim,0,-50,7,-35,0,-38,-7,-35);shape('#ffffff',0,-50,0,-38,-7,-35);
+ bar(-4,-34,8,3,gold)
+ }
+ g.restore()
+}
+
 const art=(i,L,time,card=false)=>{
  const base=i*10+L,F=floor(time*12)%16,key=base*32+F+(card?4000:0);
  if(spriteFrames.has(key))return spriteFrames.get(key);
  const img=document.createElement('canvas');img.width=128;img.height=176;
  let g=img.getContext('2d');g.translate(64,148);
  const dark='#302319',shade='#463729',brass='#b78342',light='#f0ce80',iron='#45403a',cream='#e6d1a3',wood='#795234',acc=['#9f4130','#55746a','#d46423','#835233','#78568f','#639baf','#426b89'][i];
- const z=F*PI/8, w=[27,32,30,35,26,29,30][i],H=[52,49,53,39,56,48,52][i]+L*2;
+ const z=F*PI/8, w=[27,32,30,35,26,29,30][i],H=[52,60,53,39,56,48,52][i]+L*2;
  function rnd(x,y){let n=sin(127*x+311*y+i)*43758;return n-floor(n)}
  function r(x,y,w,h,k){g.fillStyle=k;g.fillRect(round(x),round(y),round(w),round(h))}
  function e(x,y,w,h,k){g.beginPath();g.ellipse(x,y,w,h,0,0,tau);g.fillStyle=k;g.fill()}
@@ -673,9 +721,22 @@ const art=(i,L,time,card=false)=>{
  r(x-5,y-9,11,12,dark);r(x-4,y-8,9,10,'#867454');r(x-4,y-8,6,9,'#b49b70');r(x-4,y-8,9,3,cream)
  }
  if(i===1){
- for(let a of [-1,1]){beam(0,Y-8,a*35,Y-24,7);beam(a*27,Y-20,a*34,Y-13);l(a*34,Y-13,0,Y-1,'#fbe1a9',1.5)}
- beam(0,Y,0,Y-30,9);l(0,Y,0,Y-34,'#dfdac5',3);path('#cac6b5',-6,Y-28,0,Y-40,6,Y-28);
- for(let x of [-23,23]){beam(x,Y+5,x,Y-7);e(x,Y-7,3,3,brass)}
+ // Timber braces and an iron-banded fighting platform
+ for(let side of [-1,1]){
+ let x=side*32;
+ beam(side*21,-13,x,Y+13,8);beam(side*23,-28,side*40,Y+15,6);
+ for(let y of [-21,Y+21]){r(x-6,y,13,6,dark);r(x-5,y+1,11,4,iron);r(x-5,y+1,10,1,cream);r(x-1,y+2,3,2,light)}
+ }
+ for(let j=0;j<8;j++){
+ let x=-44+j*11,v=Y+round(14-abs(x+5)*.19);
+ r(x,v-8,12,15,dark);r(x+1,v-7,10,12,j<4?'#9b6339':'#704326');r(x+1,v-7,10,2,'#deb377');r(x+4,v,3,3,dark);r(x+4,v,2,2,light)
+ }
+ for(let x of [-38,-26,26,38]){
+ const v=Y+round(11-abs(x)*.19);
+ r(x-5,v-13,11,15,dark);r(x-4,v-12,9,12,L>=4?brass:iron);r(x-4,v-12,9,3,cream);r(x-2,v-6,4,3,light)
+ }
+ stone(Y-10,22,11,5,true);stone(Y-16,17,8,4);
+ e(0,Y-17,16,6,iron);e(0,Y-18,13,4,brass);
  }
  if(i===2){
  for(let a of [-1,1]){beam(a*18,Y+3,a*22,Y-17,6);beam(a*22,Y-17,a*15,Y-24,4)}
@@ -709,8 +770,9 @@ const art=(i,L,time,card=false)=>{
  if(L===5)for(let j=-2;j<=2;j++)jewel(j*9,-7-round(abs(j)*2),2,3,'#80dfde');
  const still=document.createElement('canvas');still.width=128;still.height=176;still.getContext('2d').drawImage(img,0,0);molds.set(base,still)
  }else g.drawImage(molds.get(base),-64,-148);
- if(i===0||i===1){
- let X=i===0?-21:-31,Y=i===0?-H-52:-H-39;beam(X,Y-4,X,Y+24,2);
+ if(i===1&&card)ballista(g,0,-H-32,L);
+ if(i===0){
+ let X=-21,Y=-H-52;beam(X,Y-4,X,Y+24,2);
  for(let j=0;j<23;j++){let yy=Y+round(2*sin(z-j*.29));r(X-j-1,yy,1,10-floor(j/6),j%7?acc:'#703b29');r(X-j-1,yy,1,1,light)}
  }
  if(i===2)for(let j=0;j<16;j++){
@@ -734,7 +796,11 @@ function fort(o){
  c.save();c.imageSmoothingEnabled=false;
  if(o.raised!==undefined&&t-o.raised<.75){let k=(t-o.raised)/.75;c.globalAlpha=1-k;oval(x,y,44+k*14,16+k*9,'#ffde85',3);for(let n=0;n<16;n++)star(x+44*cos(n*2.4),y+15*sin(n*2.4)-k*112,3+round(k*2),'#ffda81');c.globalAlpha=1}
  oval(x+7,y+3,49,19,'#311c1470');oval(x,y+2,44,16,'#241a1499');c.drawImage(art(i,o.lv,t+o.slot*.27),x-64,y-148);
- if(i===3){
+ if(i===1){
+ const b=o.angle??-1.15;
+ ballista(c,x,u,o.lv,b,age);
+ if(age<.12)star(x+36*cos(b),u+36*sin(b),6*(1-age/.12),'#fff6ba')
+ }else if(i===3){
  let b=o.angle??2.8;barrel(c,x,u,b,Math.max(0,1-age*5));
  let X=x+42*cos(b),Y=u+42*sin(b);
  if(age<.15)glow(X,Y,48,'#fff5a1');
@@ -995,7 +1061,7 @@ function effects(){
  const angle=Math.atan2(dy,dx),len=Math.hypot(dx,dy)||1;
  function at(k){
  const arch=i===3?48:i===2?26:i===4?17:0;
- let u=i===3?Math.min(.7,39/len):0;
+ let u=i===1?Math.min(.75,43/len):i===3?Math.min(.7,39/len):0;
  return [q.x+dx*(k+u*(1-k)),q.y+dy*(k+u*(1-k))-sin(k*PI)*arch]
  }
  let [x,y]=at(f);
