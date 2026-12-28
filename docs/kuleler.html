@@ -1,0 +1,33 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kuleler • Zorlu Geçit</title>
+<style>
+*{box-sizing:border-box}body{background:#10191a;color:#ffe4ae;margin:0;text-align:center;font:16px Georgia,serif}
+main{max-width:800px;margin:auto;padding:12px 5px}h1{font-size:24px;letter-spacing:3px;margin:7px}
+nav{display:flex;justify-content:center;gap:5px;margin:14px auto;flex-wrap:wrap}
+button,a{font:bold 14px Georgia;color:#ffe5b3;background:#36281d;border:1px solid #a87d46;padding:8px;border-radius:5px;cursor:pointer;text-decoration:none}
+button[aria-pressed=true],a{background:#235646;border-color:#e7bc70}
+section{display:grid;grid-template-columns:16% repeat(5,1fr);align-items:center;gap:0;font-weight:bold;font-size:clamp(11px,2.6vw,19px)}
+canvas{width:100%;image-rendering:pixelated;background:#202e30;border:1px solid #111b1c}b{padding:6px}
+</style><main><h1>Zorlu Geçit</h1> Kulelerin beş seviyesi
+<nav><button aria-pressed="true">Vadi</button><button>Kar</button><button>Kanyon</button><button>Bataklık</button><a href="./?v=pack6">Oyna</a></nav>
+<section><b></b><b>I</b><b>II</b><b>III</b><b>IV</b><b>V</b></section></main>
+<script type="module">
+import {TOWER_TYPES,TOWER_PACK_SPECS,renderTowerByType} from './towers-pack-6-types.js';
+const grid=document.querySelector('section'),buttons=document.querySelectorAll('button'),tiles=[];
+let skin='valley',last=-1000;
+buttons.forEach((b,i)=>b.onclick=()=>{skin=['valley','snow','canyon','swamp'][i];buttons.forEach(el=>el.setAttribute('aria-pressed',el===b));last=-1000});
+for(const type of TOWER_TYPES){
+ const title=document.createElement('span');title.textContent=TOWER_PACK_SPECS[type].name.split(' ')[0];grid.append(title);
+ for(let n=1;n<=5;n++){
+ const c=document.createElement('canvas');c.width=64;c.height=80;c.setAttribute('aria-label',title.textContent+' '+n);grid.append(c);
+ tiles.push([type,n,c.getContext('2d')])
+ }}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function frame(ms){
+ if(ms-last>=95&&(!reduced.matches||last<0)){
+ const t=reduced.matches?0:ms/1000;
+ for(const [type,n,g] of tiles){
+ g.clearRect(0,0,64,80);renderTowerByType(g,type,n,skin,t,-.4+.38*Math.sin(t*1.6),t%2.6>2.45)
+ }last=ms
+ }requestAnimationFrame(frame)
+}requestAnimationFrame(frame)
+</script></html>
